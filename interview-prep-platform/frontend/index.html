@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepAI - AI Interview Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Monaco Editor Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.38.0/min/vs/loader.min.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-code"></i>
+            <span>PrepAI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Practice</a>
+            <a href="#">Contests <span class="badge">Live</span></a>
+            <a href="#">Mock Interviews</a>
+            <a href="#">Dashboard</a>
+        </div>
+        <div class="nav-auth">
+            <button class="btn-icon" title="Notifications"><i class="fa-regular fa-bell"></i></button>
+            <div class="avatar">
+                <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" alt="User">
+            </div>
+        </div>
+    </nav>
+
+    <main class="workspace">
+        <div class="panel-left">
+            <div class="problem-header">
+                <h2>1. Two Sum</h2>
+                <span class="difficulty easy">Easy</span>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('description')">Description</button>
+                <button class="tab" onclick="switchTab('hints')"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Hints</button>
+                <button class="tab" onclick="switchTab('submissions')">Submissions</button>
+            </div>
+
+            <div class="tab-content" id="description">
+                <p>Given an array of integers <code>nums</code> and an integer <code>target</code>, return <em>indices of the two numbers such that they add up to <code>target</code></em>.</p>
+                <p>You may assume that each input would have <strong>exactly one solution</strong>, and you may not use the same element twice.</p>
+                <p>You can return the answer in any order.</p>
+
+                <div class="example">
+                    <strong>Example 1:</strong>
+                    <pre><code>Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-divider" id="drag-divider"></div>
+
+        <div class="panel-right">
+            <div class="editor-toolbar">
+                <select id="language-select">
+                    <option value="java">Java</option>
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="cpp">C++</option>
+                </select>
+                <div class="editor-actions">
+                    <button class="btn btn-secondary" onclick="runCode()"><i class="fa-solid fa-play"></i> Run</button>
+                    <button class="btn btn-primary" onclick="submitCode()"><i class="fa-solid fa-cloud-arrow-up"></i> Submit</button>
+                </div>
+            </div>
+            <div id="editor-container"></div>
+            
+            <div class="console-panel">
+                <div class="console-header">
+                    <span>Console</span>
+                    <button class="btn-icon" onclick="toggleConsole()"><i class="fa-solid fa-chevron-up"></i></button>
+                </div>
+                <div class="console-content" id="console-output">
+                    <div class="test-cases">
+                        <div class="tc-tabs">
+                            <span class="tc-tab active">Case 1</span>
+                            <span class="tc-tab">Case 2</span>
+                        </div>
+                        <div class="tc-body">
+                            <label>nums =</label>
+                            <input type="text" value="[2,7,11,15]" class="tc-input">
+                            <label>target =</label>
+                            <input type="text" value="9" class="tc-input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Review Modal -->
+    <div id="ai-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-robot"></i> AI Code Review</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="ai-feedback">
+                <!-- AI feedback will be injected here -->
+                <div class="loading-pulse">Analyzing code...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
